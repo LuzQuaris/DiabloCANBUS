@@ -1,0 +1,11 @@
+site_name: Motor control through CAN BUS Protocol Diablo Robot
+site_url: https://canbus-protocol-diablo.readthedocs.io/
+theme:
+  name: material
+  palette:
+    scheme: slate
+    accent: deep purple
+
+markdown_extensions:
+- admonition
+- pymdownx.details
