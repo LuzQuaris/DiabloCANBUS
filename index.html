@@ -1,0 +1,692 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://canbus-protocol-diablo.readthedocs.io/">
+      
+      
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.20">
+    
+    
+      
+        <title>Motor control through CAN BUS Protocol Diablo Robot</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.e53b48f4.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#motor-control-through-can-bus-for-diablo-robot" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="." title="Motor control through CAN BUS Protocol Diablo Robot" class="md-header__button md-logo" aria-label="Motor control through CAN BUS Protocol Diablo Robot" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Motor control through CAN BUS Protocol Diablo Robot
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Motor Control through CAN BUS for Diablo Robot
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="Motor control through CAN BUS Protocol Diablo Robot" class="md-nav__button md-logo" aria-label="Motor control through CAN BUS Protocol Diablo Robot" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Motor control through CAN BUS Protocol Diablo Robot
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Motor Control through CAN BUS for Diablo Robot
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Motor Control through CAN BUS for Diablo Robot
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-can-buses" class="md-nav__link">
+    <span class="md-ellipsis">
+      The CAN BUSES
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-directly-connect-can" class="md-nav__link">
+    <span class="md-ellipsis">
+      How to directly connect CAN
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How to directly connect CAN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#connect-your-pc-to-a-can" class="md-nav__link">
+    <span class="md-ellipsis">
+      connect your PC to a CAN,
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-the-can-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      set the CAN link
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-up-the-can-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      set up the CAN connection
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-send-data-through-can" class="md-nav__link">
+    <span class="md-ellipsis">
+      How to send data through CAN
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ids-can-data-diablo-robot" class="md-nav__link">
+    <span class="md-ellipsis">
+      3 IDS CAN DATA Diablo Robot
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-read-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      How to read the data
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Calibration
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motor-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      Motor Mode
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-mode-of-the-motor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Set mode of the motor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motor-drive" class="md-nav__link">
+    <span class="md-ellipsis">
+      Motor Drive
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-can-buses" class="md-nav__link">
+    <span class="md-ellipsis">
+      The CAN BUSES
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-directly-connect-can" class="md-nav__link">
+    <span class="md-ellipsis">
+      How to directly connect CAN
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How to directly connect CAN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#connect-your-pc-to-a-can" class="md-nav__link">
+    <span class="md-ellipsis">
+      connect your PC to a CAN,
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-the-can-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      set the CAN link
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-up-the-can-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      set up the CAN connection
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-send-data-through-can" class="md-nav__link">
+    <span class="md-ellipsis">
+      How to send data through CAN
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ids-can-data-diablo-robot" class="md-nav__link">
+    <span class="md-ellipsis">
+      3 IDS CAN DATA Diablo Robot
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-read-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      How to read the data
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Calibration
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motor-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      Motor Mode
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-mode-of-the-motor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Set mode of the motor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motor-drive" class="md-nav__link">
+    <span class="md-ellipsis">
+      Motor Drive
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="motor-control-through-can-bus-for-diablo-robot">Motor Control through CAN BUS for Diablo Robot</h1>
+<p>Here's a basic CAN BUS motor communication for Diablo robot Documentation</p>
+<h2 id="the-can-buses">The CAN BUSES</h2>
+<p>Diablo Robot has 2 CAN BUS channel,</p>
+<ul>
+<li><code>CAN BUS 1</code> - Control 3 Motors on the right</li>
+<li><code>CAN BUS 2</code> - Control 3 motors on the left</li>
+</ul>
+<h2 id="how-to-directly-connect-can">How to directly connect CAN</h2>
+<h3 id="connect-your-pc-to-a-can">connect your PC to a CAN,</h3>
+<p>Check if your CAN connected or not,</p>
+<pre><code>ip addr
+</code></pre>
+<p>if it shows <code>can0</code> or <code>can(number)</code>, then your CAN is connected</p>
+<h3 id="set-the-can-link">set the CAN link</h3>
+<p>after that, you can set CAN link to the motors with a bitrate of 1000000,</p>
+<p>you can use :</p>
+<pre><code>sudo ip link set can0 type can bitrate 1000000
+</code></pre>
+<h3 id="set-up-the-can-connection">set up the CAN connection</h3>
+<pre><code>sudo ip link set up can0
+</code></pre>
+<p>if you want to read the data from the CAN, you can use </p>
+<pre><code>sudo candump can(number of your can)
+</code></pre>
+<h2 id="how-to-send-data-through-can">How to send data through CAN</h2>
+<p>you can send data directly through can using :</p>
+<pre><code>cansend can(can number) (can ID)#(data in HEX number)
+</code></pre>
+<p>example :</p>
+<pre><code>cansend can0 104#0000000000000000
+</code></pre>
+<h2 id="3-ids-can-data-diablo-robot">3 IDS CAN DATA Diablo Robot</h2>
+<p>When you read the CAN DATA from the motors, there's 3 ID that will showed up,</p>
+<ul>
+<li><code>CAN ID 097</code> - head tilting motor</li>
+<li><code>CAN ID 098</code> - leg crouching motor</li>
+<li><code>CAN ID 099</code> - wheel hub motor</li>
+</ul>
+<p>each CAN ID represent the status of each motors</p>
+<p><img alt="Alt text" src="assets/diablo_robot.png" /></p>
+<h2 id="how-to-read-the-data">How to read the data</h2>
+<p>When you read the data, there's 8 pairs of letters besides the CAN ID, it represents an 8-bit HEX number :</p>
+<p><img alt="Alt text" src="assets/CAN%20DATA.png" /></p>
+<ul>
+<li><code>1st &amp; 2nd bit number</code> - represents the speed data of the motor</li>
+<li><code>3rd &amp; 4th bit number</code> - represents the current feedback of the motor</li>
+<li><code>5th &amp; 6th bit number</code> - represents the position (encoder data) of the motor</li>
+<li><code>7th bit number</code> - represents the error code</li>
+<li><code>8th bit number</code> - represents the mode of the motor (will be explained later)</li>
+</ul>
+<p>for example, we will take the first line of the picture above</p>
+<p><img alt="Alt text" src="assets/CAN_DATA%201.png" /></p>
+<p>this data means :</p>
+<ul>
+<li><code>can0</code> - the can are connected to the can0 channel</li>
+<li><code>097</code> - the CAN ID, this represents the status of the head tilting motor</li>
+<li><code>[8]</code> - shows the number of bit data it receives</li>
+<li><code>00 01</code> - 1st &amp; 2nd bit number, this means the motor speed are 1</li>
+<li><code>FF F6</code> - 3rd &amp; 4th bit number, this means the current from the motor are -10A</li>
+<li><code>12 C6</code> - 5th &amp; 6th bit number, this means the encoder data are 4806</li>
+<li><code>00</code> - 7th bit number, this means there's no error</li>
+<li><code>00</code> - 8th bit number, this means the motors are on open loop mode</li>
+</ul>
+<h2 id="calibration">Calibration</h2>
+<p>it's recommended to run the calibration before anything, you can send a CAN data with ID of 104 to run the calibration :</p>
+<pre><code>cansend can0 104#0000000000000000
+</code></pre>
+<h2 id="motor-mode">Motor Mode</h2>
+<p>there's 4 mode to control the motor :</p>
+<ol>
+<li>open loop (control the motor directly without any feedback, send pwm) - command code <code>00</code></li>
+<li>current loop (control the motor torque with by regulating motor current) - command code <code>01</code></li>
+<li>velocity loop (control the velocity of the motor using encoder feedback) - command code <code>02</code></li>
+<li>position ring (control the position/angle of the motor using encoder feedback) - command code <code>03</code></li>
+</ol>
+<h2 id="set-mode-of-the-motor">Set mode of the motor</h2>
+<p>you can send a CAN data with an ID of 105 to set the mode of the motor, then add 8-bit hex number that represents :</p>
+<ul>
+<li><code>1st bit</code> - to change the head tilting motor mode</li>
+<li><code>2nd bit</code> - to change the leg crouching motor mode</li>
+<li><code>3rd bit</code> - to change the wheel hub motor mode</li>
+<li><code>4th - 8th bit</code> - dummy data (all 0)</li>
+</ul>
+<p>example :</p>
+<pre><code>cansend can0 105#0000030000000000
+</code></pre>
+<p>this line means that we change the wheel hub motor (3rd bit number) to a position ring mode (command code <code>03</code>)</p>
+<h2 id="motor-drive">Motor Drive</h2>
+<p>lastly, you can send a CAN data with an ID of 032 to send a value to the mode that you choose directly to the motor.</p>
+<p>same as before, you need to send a 8-bit hex data.</p>
+<ul>
+<li><code>1st &amp; 2nd bit number</code> - controlling the head tilting motor</li>
+<li><code>3rd &amp; 4th bit number</code> - controlling theleg crouching motor</li>
+<li><code>5th &amp; 6th bit number</code> - controlling the wheel hub motor</li>
+<li><code>7th &amp; 8th bit number</code> - dummy data</li>
+</ul>
+<p>you can send a value to control the motor following the mode that you assign to the motor. for example, if you send 100 to the motor that are in the position ring mdoe, the motor will move until the encoder value change to 100.</p>
+<p>example :</p>
+<div class="admonition warning">
+<p class="admonition-title">change the wheel hub mode!</p>
+<p>change the wheelhub motor mode to position ring first before running this to avoid any accidents</p>
+</div>
+<p>then you can run</p>
+<pre><code>cansend can0 032#0000000000640000
+</code></pre>
+<p>because you change the wheel hub motor to a position ring mode, and send 100 (0004 means 100 in decimal), this will move the wheel hub motor until the encoder value 100</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": ".", "features": [], "search": "assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  </body>
+</html>
